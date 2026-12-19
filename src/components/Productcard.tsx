@@ -9,9 +9,13 @@ import { formatINR } from "@/lib/format";
 
 interface ProductCardProps {
   product: Product;
+  isPriority?: boolean;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  isPriority = false,
+}: ProductCardProps) {
   const addItem = useCartStore(s => s.addItem);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
@@ -40,8 +44,14 @@ export default function ProductCard({ product }: ProductCardProps) {
           src={product.image}
           alt={`${product.brand} ${product.name}`}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          preload={isPriority}
+          fetchPriority={isPriority ? "high" : "auto"}
+          sizes="(max-width: 640px) 100vw,
+         (max-width: 1024px) 50vw,
+         (max-width: 1280px) 33vw,
+         25vw"
+          className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+          loading="eager"
         />
 
         {/* Discount Badge */}

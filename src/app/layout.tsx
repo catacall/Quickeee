@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   title: "Quickeee Store",
   description:
     "A considered 5-screen shopping flow built with Next.js App Router.",
+  other: {
+    "color-scheme": "light",
+  },
 };
 
 export default function RootLayout({
